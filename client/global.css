@@ -1,0 +1,167 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * AlphaEdge Theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+  */
+  :root {
+    /* Dark Mode - AlphaEdge Futuristic Fintech Theme */
+    --background: 213 43% 7%;
+    --foreground: 0 0% 100%;
+
+    --card: 213 43% 10%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 213 43% 7%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 141 100% 72%;
+    --primary-foreground: 213 43% 7%;
+
+    --secondary: 213 43% 12%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 71%;
+    --muted-foreground: 0 0% 71%;
+
+    --accent: 141 100% 72%;
+    --accent-foreground: 213 43% 7%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 213 43% 15%;
+    --input: 213 43% 12%;
+    --ring: 141 100% 72%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 213 43% 7%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 141 100% 72%;
+    --sidebar-primary-foreground: 213 43% 7%;
+    --sidebar-accent: 213 43% 15%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 213 43% 15%;
+    --sidebar-ring: 141 100% 72%;
+
+    /* AlphaEdge Colors */
+    --neon-green: 141 100% 72%;
+  }
+
+  .dark {
+    /* Dark Mode - AlphaEdge Futuristic Fintech Theme */
+    --background: 213 43% 7%;
+    --foreground: 0 0% 100%;
+
+    --card: 213 43% 10%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 213 43% 7%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 141 100% 72%;
+    --primary-foreground: 213 43% 7%;
+
+    --secondary: 213 43% 12%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 71%;
+    --muted-foreground: 0 0% 71%;
+
+    --accent: 141 100% 72%;
+    --accent-foreground: 213 43% 7%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 213 43% 15%;
+    --input: 213 43% 12%;
+    --ring: 141 100% 72%;
+
+    --sidebar-background: 213 43% 7%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 141 100% 72%;
+    --sidebar-primary-foreground: 213 43% 7%;
+    --sidebar-accent: 213 43% 15%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 213 43% 15%;
+    --sidebar-ring: 141 100% 72%;
+
+    /* AlphaEdge Colors */
+    --neon-green: 141 100% 72%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background-color: #0d1117;
+    color: #ffffff;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+}
+
+@layer utilities {
+  .glow-text {
+    @apply text-accent;
+    text-shadow: 0 0 30px rgba(111, 255, 155, 0.5);
+  }
+
+  .glow-button {
+    @apply bg-gradient-to-r from-accent to-accent/80 text-background hover:shadow-lg transition-all duration-300;
+    box-shadow: 0 0 20px rgba(111, 255, 155, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.1);
+  }
+
+  .glow-button:hover {
+    box-shadow: 0 0 40px rgba(111, 255, 155, 0.7), inset 0 0 20px rgba(255, 255, 255, 0.2);
+  }
+
+  .section-gradient {
+    background: linear-gradient(135deg, rgba(111, 255, 155, 0.05) 0%, transparent 100%);
+  }
+
+  .neon-glow {
+    box-shadow: 0 0 20px rgba(111, 255, 155, 0.3), 0 0 40px rgba(111, 255, 155, 0.1);
+  }
+
+  /* Scroll behavior */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Stagger animation helper */
+  .stagger-children > * {
+    animation: fade-in-up 0.6s ease-out backwards;
+  }
+
+  .stagger-children > :nth-child(1) { animation-delay: 0s; }
+  .stagger-children > :nth-child(2) { animation-delay: 0.1s; }
+  .stagger-children > :nth-child(3) { animation-delay: 0.2s; }
+  .stagger-children > :nth-child(4) { animation-delay: 0.3s; }
+  .stagger-children > :nth-child(5) { animation-delay: 0.4s; }
+  .stagger-children > :nth-child(6) { animation-delay: 0.5s; }
+}
